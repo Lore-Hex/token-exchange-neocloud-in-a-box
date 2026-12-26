@@ -186,11 +186,20 @@ not the Qwen pilot's settings.
 
 ## 3. Connect to TrustedRouter
 
-Use the [marketplace application](https://trustedrouter.com/providers/marketplace)
-for the current required business, location, privacy and technical information.
-Send your endpoint, catalog URL and redacted checker report to
-`providers@trustedrouter.com`. Arrange a separate secure handoff for a revocable
-key restricted to inference; never email the key.
+Follow the [provider marketplace page](https://trustedrouter.com/providers/marketplace).
+It is the source of truth for onboarding; if this guide differs, follow that page.
+
+**New providers need at least one model served with confidential compute that
+TrustedRouter can verify end to end.** This toolkit's confidential path is still
+in development, so its ordinary-TLS endpoint does not meet that requirement on
+its own. [Ask for help](https://trustedrouter.com/providers/marketplace#confidential-onboarding)
+before you apply if you do not have a confidential endpoint yet.
+
+Contact provider operations from that page, then reply to their email with your
+company profile and redacted checker report. After a meeting, hand over a
+revocable key restricted to model discovery and inference through the agreed
+secure channel; never email the key. Wait for written approval before opening
+your integration pull request.
 
 Agree supply pricing, settlement/payout terms and operational contacts during
 onboarding. TrustedRouter validates the endpoint, configures discovery and
